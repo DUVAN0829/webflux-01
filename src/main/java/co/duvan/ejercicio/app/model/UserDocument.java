@@ -60,4 +60,13 @@ public class UserDocument {
         this.actividades = actividades;
     }
 
+    @Override
+    public String toString() {
+        return "UserDocument{" +
+                "id='" + id + '\'' +
+                ", name='" + name + '\'' +
+                ", createAt=" + createAt +
+                ", actividades=" + actividades +
+                '}';
+    }
 }

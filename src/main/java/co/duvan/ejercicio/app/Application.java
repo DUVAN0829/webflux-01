@@ -9,6 +9,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.data.mongodb.core.ReactiveMongoTemplate;
+import org.springframework.web.reactive.function.server.ServerResponse;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -69,7 +70,10 @@ public class Application implements CommandLineRunner {
                             log.info("User Created {}", user.getName());
                             return service.save(user);
                         })
-                ).subscribe();
+                ).thenMany(service.findAll().flatMap(user -> service.findById(user.getId())))
+                .subscribe(System.out::println);
+
+
 
     }
 

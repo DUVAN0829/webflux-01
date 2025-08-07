@@ -3,9 +3,11 @@ package co.duvan.ejercicio.app.handler;
 import co.duvan.ejercicio.app.model.UserDocument;
 import co.duvan.ejercicio.app.services.UserService;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.server.ServerRequest;
 import org.springframework.web.reactive.function.server.ServerResponse;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.Date;
@@ -23,7 +25,7 @@ public class UserHandler {
 
     //* Methods
     public Mono<ServerResponse> list(ServerRequest request) {
-        return ServerResponse.status(HttpStatus.OK).body(service.findAll(), UserDocument.class);
+        return ServerResponse.ok().body(service.findAll(), UserDocument.class);
     }
 
     public Mono<ServerResponse> ver(ServerRequest request) {
